@@ -1,0 +1,713 @@
+cat > /mnt/user-data/outputs/index.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --cream-dark: #EDE5D0;
+  --gold: #B8960C;
+  --gold-light: #D4AF37;
+  --text-dark: #2C1810;
+  --text-mid: #5C4033;
+  --text-light: #8B6F5E;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--text-dark); font-family: 'Lato', sans-serif; overflow-x: hidden; }
+
+#poster{
+  padding: 5rem 2rem;
+  text-align:center;
+}
+
+.poster-image{
+  width:100%;
+  max-width:700px;
+  margin:auto;
+  display:block;
+  border:1px solid rgba(184,150,12,0.25);
+  box-shadow:0 20px 50px rgba(0,0,0,0.12);
+}
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(80px, 18vw, 220px);
+  color: rgba(184,150,12,0.06);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  user-select: none;
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-pill {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  border: 1px solid var(--gold-light);
+  padding: 0.4rem 1.4rem;
+  display: inline-block;
+  margin-bottom: 2rem;
+  animation: fadeUp 1.2s 0.1s both;
+}
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.8rem, 9vw, 7rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  animation: fadeUp 1.2s 0.3s both;
+}
+.hero-title span { color: var(--gold); }
+.hero-line {
+  width: 80px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 2rem auto;
+  animation: fadeUp 1.2s 0.5s both;
+}
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--text-mid);
+  animation: fadeUp 1.2s 0.7s both;
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  animation: fadeUp 1.2s 1.2s both;
+}
+.scroll-hint span {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+}
+.scroll-bar {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: pulse 2s infinite;
+}
+/* ── POETRY ── */
+
+/* ── POETRY ── */
+#poetry {
+  padding: 7rem 2rem;
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+.section-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  margin-bottom: 3rem;
+}
+.poem {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  font-weight: 300;
+  line-height: 2.1;
+  color: var(--text-mid);
+  white-space: pre-line;
+}
+.poem .last-lines {
+  font-style: italic;
+  color: var(--text-dark);
+  font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+  margin-top: 1.5rem;
+  border-left: 2px solid var(--gold-light);
+  padding-left: 1.2rem;
+  text-align: left;
+  display: inline-block;
+}
+
+/* ── GALLERY ── */
+#gallery {
+  padding: 5rem 1.5rem 7rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.gallery-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.gallery-header h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  letter-spacing: 0.1em;
+  color: var(--text-dark);
+}
+.gallery-header h2 span { color: var(--gold); }
+
+/* Grid layout */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 8px;
+}
+
+/* Default: all square-ish */
+.photo-item {
+  overflow: hidden;
+  background: var(--cream-dark);
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 4/3;
+  border: 1px solid rgba(184,150,12,0.15);
+  transition: border-color 0.3s ease;
+}
+
+/* Landscape photos - normal 4/3 */
+.photo-item.landscape { aspect-ratio: 4/3; }
+
+/* Portrait photos - taller */
+.photo-item.portrait {
+  aspect-ratio: 3/4;
+  grid-row: span 2;
+}
+
+/* Special layout positions */
+/* Row 1: landscape + landscape + portrait(spans 2 rows) */
+.photo-item:nth-child(1) { grid-column: 1; grid-row: 1; }
+.photo-item:nth-child(2) { grid-column: 2; grid-row: 1; }
+.photo-item:nth-child(3) { grid-column: 3; grid-row: 1 / span 2; } /* portrait */
+
+/* Row 2: landscape + landscape (col 3 taken by portrait) */
+.photo-item:nth-child(4) { grid-column: 1; grid-row: 2; }
+.photo-item:nth-child(5) { grid-column: 2; grid-row: 2; }
+
+/* Row 3: full width landscape */
+.photo-item:nth-child(6) { grid-column: 1 / span 3; grid-row: 3; aspect-ratio: 16/6; }
+
+/* Row 4: 3 landscapes */
+.photo-item:nth-child(7) { grid-column: 1; grid-row: 4; }
+.photo-item:nth-child(8) { grid-column: 2; grid-row: 4; }
+.photo-item:nth-child(9) { grid-column: 3; grid-row: 4; }
+
+/* Row 5: portrait + landscape + landscape */
+.photo-item:nth-child(10) { grid-column: 1; grid-row: 5 / span 2; aspect-ratio: 3/4; } /* portrait */
+.photo-item:nth-child(11) { grid-column: 2 / span 2; grid-row: 5; aspect-ratio: 2/1; }
+
+.photo-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.photo-item:hover {
+  border-color: var(--gold);
+  z-index: 2;
+}
+.photo-item {
+  overflow: hidden;
+  background: var(--cream-dark);
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 4/3;
+  border: 3px solid rgba(184,150,12,0.25);
+  transition: transform 0.35s ease,
+              border-color 0.3s ease,
+              box-shadow 0.35s ease;
+}
+
+.photo-item:hover {
+  transform: scale(1.13);
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+/* ── LIGHTBOX ── */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 8, 3, 0.95);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+#lightbox.open { display: flex; }
+#lightbox img {
+  max-width: 88vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border: 1px solid rgba(184,150,12,0.3);
+}
+.lb-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(184,150,12,0.15);
+  border: 1px solid rgba(184,150,12,0.4);
+  color: var(--gold-light);
+  font-size: 1.5rem;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+  z-index: 1001;
+}
+.lb-btn:hover { background: rgba(184,150,12,0.3); }
+#lb-prev { left: 1.2rem; }
+#lb-next { right: 1.2rem; }
+#lb-close {
+  position: absolute;
+  top: 1.2rem; right: 1.5rem;
+  background: none;
+  border: none;
+  color: rgba(184,150,12,0.7);
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 1001;
+  line-height: 1;
+}
+.lb-counter {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: rgba(184,150,12,0.6);
+}
+
+/* ── BIRTHDAY ── */
+#birthday {
+  padding: 6rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--cream) 0%, #EEE5C8 50%, var(--cream) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.bday-bg {
+  position: absolute;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(60px, 15vw, 180px);
+  color: rgba(184,150,12,0.04);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  user-select: none;
+}
+.bday-content { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; }
+.bday-tag {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.bday-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 6vw, 4rem);
+  letter-spacing: 0.08em;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+}
+.bday-title span { color: var(--gold); }
+.bday-line {
+  width: 60px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 1.5rem auto;
+}
+.cake {
+  font-size: 4.5rem;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+  margin: 1.5rem 0 0.5rem;
+  transition: transform 0.2s;
+}
+.cake:active { transform: scale(0.88); }
+.cake-hint {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--text-light);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+.msg-box {
+  border: 1px solid var(--gold-light);
+  padding: 2.5rem 2rem 2rem;
+  position: relative;
+  background: rgba(255,255,255,0.35);
+  margin: 0 auto;
+  max-width: 520px;
+}
+.msg-box::before {
+  content: '❝';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  color: var(--gold-light);
+  position: absolute;
+  top: -1.2rem; left: 1.5rem;
+  line-height: 1;
+}
+.msg-box p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-style: italic;
+  color: var(--text-mid);
+  line-height: 1.95;
+}
+.msg-from {
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 3.5rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(184,150,12,0.2);
+}
+footer p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+footer small {
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: var(--gold);
+  display: block;
+  margin-top: 0.8rem;
+}
+
+/* ── CONFETTI ── */
+.confetti-piece {
+  position: fixed;
+  width: 8px; height: 8px;
+  top: -10px;
+  animation: fall linear forwards;
+  z-index: 999;
+  pointer-events: none;
+  border-radius: 1px;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 600px) {
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 5px; }
+  .photo-item:nth-child(3) { grid-column: auto; grid-row: auto; aspect-ratio: 4/3; }
+  .photo-item:nth-child(6) { grid-column: 1 / span 2; aspect-ratio: 16/7; }
+  .photo-item:nth-child(10) { grid-column: auto; grid-row: auto; aspect-ratio: 4/3; }
+  .photo-item:nth-child(11) { grid-column: auto; aspect-ratio: 4/3; }
+  #lb-prev { left: 0.4rem; }
+  #lb-next { right: 0.4rem; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+<body>  
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">ANUSHKA</div>
+  <div class="hero-content">
+    <div class="hero-pill">11 · 06 · 2026</div>
+    <h1 class="hero-title">Happy Birthday<br><span>My Favourite Doctor</span></h1>
+    <div class="hero-line"></div>
+    <p class="hero-sub">One of my small efforts for My Favourite Doctor and My Future Wife too..</p>
+    
+  </div>
+  <div class="scroll-hint" onclick="document.getElementById('poetry').scrollIntoView({behavior:'smooth'})">
+    <span>SCROLL</span>
+    <div class="scroll-bar"></div>
+  </div>
+</section>
+
+<!-- POSTER -->
+<section id="poster">
+  <img src="poster.jpg" alt="Birthday Poster" class="poster-image">
+</section>
+
+<!-- POETRY -->
+<section id="poetry">
+  <p class="section-tag">OUR STORY</p>
+  <div class="poem">May ki shaam ko dil ne bola, 🌸
+bas aur nah hota intezaar — ⏳
+ja, bata de apne dil ka haal. 💭
+
+Maine toh bata diya, 🥺💬
+lekin jawab mein mila —
+"abhi nahi, yaar." 💔😞
+
+Phir dil ne sirf kiya intezaar, 🌙✨
+ki kya pata, tujhe bhi ho jaye
+humse pyaar. 🥺💛
+
+Phir aapne bataya — 🌸
+ki aapko hai humse pyaar. 💕
+Lekin hum nasamajh, 😔🙈
+samajh hi nahi paye vo pyaar. 💔😣
+
+Dil nahi mana toh 💭
+pucha humne dobara — 🥺🙏
+aur aapne sirf itna kaha, 😏👀
+
+<span class="last-lines">"humne toh kar liya tha aapse pyaar, 💛✨
+pata nahi kya tha aapko inkaar." 😏🤭💅</span>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header">
+    <p class="section-tag"> Only these are available </p>
+    <h2>Our <span>Memories</h2>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- =============================================
+         PHOTOS YAHAN LAGENGI — INSTRUCTIONS:
+         
+         Har <img> tag mein src="photos/1.jpg" jaisi
+         path daalo apne folder ke hisaab se.
+         
+         Class "landscape" = wide photo (4:3)
+         Class "portrait"  = tall photo (3:4)
+         
+         Positions fixed hain — bas src change karo!
+    ============================================== -->
+
+    <!-- Photo 1 — landscape -->
+    <div class="photo-item landscape" onclick="openLB(0)">
+      <img src="photos/1.jpg" alt="Memory 1">
+    </div>
+
+    <!-- Photo 2 — landscape -->
+    <div class="photo-item landscape" onclick="openLB(1)">
+      <img src="photos/2.jpg" alt="Memory 2">
+    </div>
+
+    <!-- Photo 3 — PORTRAIT (spans 2 rows tall) — agar portrait hai toh yahan rakho -->
+    <div class="photo-item portrait" onclick="openLB(2)">
+      <img src="photos/3.jpg" alt="Memory 3">
+    </div>
+
+    <!-- Photo 4 — landscape -->
+    <div class="photo-item landscape" onclick="openLB(3)">
+      <img src="photos/4.jpg" alt="Memory 4">
+    </div>
+
+    <!-- Photo 5 — landscape -->
+    <div class="photo-item landscape" onclick="openLB(4)">
+      <img src="photos/5.jpg" alt="Memory 5">
+    </div>
+
+    <!-- Photo 6 — FULL WIDTH (best/favourite photo yahan rakho!) -->
+    <div class="photo-item landscape" onclick="openLB(5)">
+      <img src="photos/6.jpg" alt="Memory 6">
+    </div>
+
+    <!-- Photo 7 — landscape -->
+    <div class="photo-item landscape" onclick="openLB(6)">
+      <img src="photos/7.jpg" alt="Memory 7">
+    </div>
+
+    <!-- Photo 8 — landscape -->
+    <div class="photo-item landscape" onclick="openLB(7)">
+      <img src="photos/8.jpg" alt="Memory 8">
+    </div>
+
+    <!-- Photo 9 — landscape -->
+    <div class="photo-item landscape" onclick="openLB(8)">
+      <img src="photos/9.jpg" alt="Memory 9">
+    </div>
+
+    <!-- Photo 10 — PORTRAIT (dusri portrait wali yahan) -->
+    <div class="photo-item portrait" onclick="openLB(9)">
+      <img src="photos/10.jpg" alt="Memory 10">
+    </div>
+
+    <!-- Photo 11 — landscape (wide, col 2+3) -->
+    <div class="photo-item landscape" onclick="openLB(10)">
+      <img src="photos/11.jpg" alt="Memory 11">
+    </div>
+
+  </div>
+</section>
+
+<!-- BIRTHDAY -->
+<section id="birthday">
+  <div class="bday-bg">BIRTHDAY</div>
+  <div class="bday-content">
+    <p class="bday-tag">11 · JUNE · 2026</p>
+    <h2 class="bday-title">Happy Birthday<br><span>Dr. Anushka</span></h2>
+    <div class="bday-line"></div>
+    <div class="cake" onclick="blowCandles()" title="Click to blow!">🎂</div>
+    <p class="cake-hint">click to blow the candles</p>
+    <div class="msg-box">
+      <p>
+        <!-- ✏️ APNA MESSAGE YAHAN LIKHO — YE PLACEHOLDER HAI -->
+        Kuch alfaaz hote hain jo kehne mein waqt lagta hai,
+        lekin dil mein hamesha se hote hain.
+        Aaj bas itna kehna hai — tum ho toh sab hai.
+        aur tum nahi ho toh kuch nahi.
+        Jo ho tum hi ho sirf tum hi ho..
+        Happy Birthday Annu and I love you soo much 🌸
+      </p>
+      <p class="msg-from">— From someone who beleived he loved you the most.. </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with every bit of love I have for you.</p>
+  <small>WRITTEN BY FAITH BUT DONE BY US · 2024 – 2026</small>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lb-close" onclick="closeLB()">×</button>
+  <button class="lb-btn" id="lb-prev" onclick="changeLB(-1)">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-btn" id="lb-next" onclick="changeLB(1)">›</button>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<script>
+// ── Photos list — src same as above ──
+const photos = [
+  'photos/1.jpg','photos/2.jpg','photos/3.jpg',
+  'photos/4.jpg','photos/5.jpg','photos/6.jpg',
+  'photos/7.jpg','photos/8.jpg','photos/9.jpg',
+  'photos/10.jpg','photos/11.jpg'
+];
+let currentLB = 0;
+
+function openLB(i) {
+  currentLB = i;
+  document.getElementById('lb-img').src = photos[i];
+  document.getElementById('lb-counter').textContent = (i+1) + ' / ' + photos.length;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLB() { document.getElementById('lightbox').classList.remove('open'); }
+function changeLB(dir) {
+  currentLB = (currentLB + dir + photos.length) % photos.length;
+  document.getElementById('lb-img').src = photos[currentLB];
+  document.getElementById('lb-counter').textContent = (currentLB+1) + ' / ' + photos.length;
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLB();
+});
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'ArrowLeft') changeLB(-1);
+  if (e.key === 'ArrowRight') changeLB(1);
+  if (e.key === 'Escape') closeLB();
+});
+
+// ── Cake ──
+function blowCandles() {
+  const cake = document.querySelector('.cake');
+  cake.textContent = '🍰';
+  cake.style.animation = 'none';
+  launchConfetti();
+  setTimeout(() => { cake.textContent = '🎂'; cake.style.animation = ''; }, 4000);
+}
+function launchConfetti() {
+  const colors = ['#D4AF37','#B8960C','#F5E6A3','#C5A028','#F0D060','#E8D5A3'];
+  for (let i = 0; i < 90; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.cssText = `
+        left:${Math.random()*100}vw;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        border-radius:${Math.random()>.5?'50%':'2px'};
+        animation-duration:${Math.random()*2+2}s;
+        animation-delay:${Math.random()*0.5}s;
+        transform:rotate(${Math.random()*360}deg);
+        width:${Math.random()*8+4}px;
+        height:${Math.random()*8+4}px;
+      `;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
+    }, i * 25);
+  }
+}
+
+// ── Scroll reveal for poetry ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.poem, .gallery-grid, .msg-box').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(28px)';
+  el.style.transition = 'opacity 0.9s ease, transform 0.9s ease';
+  observer.observe(el);
+});
+const music = document.getElementById("bgMusic");
+
+document.addEventListener("click", function startMusic() {
+  music.play();
+  document.removeEventListener("click", startMusic);
+});
+</script>
+</body>
+</html>
+HTMLEOF
